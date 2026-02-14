@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Arushi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;}
+.page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;transform:translateX(100%);transition:transform .6s ease;}
+.page.active{transform:translateX(0);}
+.page.prev{transform:translateX(-100%);}
+.content{max-width:900px;position:relative;overflow:hidden;}
+h1{color:#ff4d6d;margin-bottom:20px;text-shadow:0 0 20px #ff4d6d;}
+p{font-size:20px;line-height:2;letter-spacing:1px;}
+.nav{position:fixed;bottom:20px;width:100%;display:flex;justify-content:space-between;padding:0 30px;z-index:5;}
+button{border:none;border-radius:25px;cursor:pointer;}
+.next{background:#ff4d6d;color:#fff;font-size:16px;padding:12px 26px;}
+.back{background:#fff;color:#000;font-size:16px;padding:12px 26px;}
+.yes{background:#00ff99;color:#000;font-size:24px;padding:16px 40px;}
+.no{position:absolute;background:#ff4d4d;color:#fff;font-size:14px;padding:8px 16px;width:60px;height:40px;z-index:10;}
+
+/* HEART RAIN */
+.rain span{position:absolute;top:-40px;font-size:26px;animation:fall linear forwards;pointer-events:none;}
+@keyframes fall{to{transform:translateY(110%);}}
+</style>
+</head>
+<body>
+
+<!-- AUDIO SONG -->
+<audio id="song" src="music/jo_tum_mere_ho_Anuv_Jain.mp3" autoplay loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="content">
+    <h1>Will you be my Valentine, Arushi? ❤️</h1><br>
+    <button class="yes" onclick="next()">YES 💖</button>
+    <button class="no" id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="content heart-area">
+    <p>
+      You came into my life quietly You stayed without forcing anything Your presence feels calm and warm Your smile feels honest and safe I didn’t expect this feeling I didn’t plan these emotions It just happened naturally Slowly softly truly No drama no lies Just something real
+    </p>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="content heart-area">
+    <p>
+      I like the way you exist I like the way you listen I like your calm energy I like your simple thoughts You don’t try to impress You don’t pretend to be perfect You are just you And that feels enough That feels rare That feels special
+    </p>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="content heart-area">
+    <p>
+      This is not a promise of forever This is not a dramatic confession This is just honesty This is just respect This is just a feeling That feels pure That feels calm That feels right Without pressure Without expectations
+    </p>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="content heart-area">
+    <h1>Happy Valentine’s Day, Arushi ❤️</h1>
+    <p>
+      Whatever your answer is I respect it I accept it Thank you for reading Thank you for your time Thank you for your presence This was honest This was real This was from the heart Always
+    </p>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="back" onclick="prev()">⬅ Back</button>
+  <button class="next" onclick="next()">Next ➜</button>
+</div>
+
+<script>
+/* PAGE CONTROL */
+const pages=document.querySelectorAll('.page');
+let i=0;
+function update(){pages.forEach((p,idx)=>{p.classList.remove('active','prev');if(idx<i)p.classList.add('prev');if(idx===i)p.classList.add('active');});}
+function next(){if(i<pages.length-1){i++;update();}}
+function prev(){if(i>0){i--;update();}}
+
+/* NO BUTTON SLIGHT MOVE ON HOVER */
+const noBtn=document.getElementById('noBtn');
+function moveNoBtn(){
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+  noBtn.style.left = Math.min(Math.max(noBtn.offsetLeft + (Math.random()*50-25),0), maxX)+'px';
+  noBtn.style.top = Math.min(Math.max(noBtn.offsetTop + (Math.random()*30-15),0), maxY)+'px';
+}
+noBtn.addEventListener('mouseover',moveNoBtn);
+
+/* HEARTS RAIN ONLY IN .heart-area */
+function createRain(container){
+  setInterval(()=>{
+    const span=document.createElement('span');
+    span.innerHTML=Math.random()>0.5?'❤️':'💖';
+    span.style.left=Math.random()*(container.offsetWidth-20)+'px';
+    span.style.animationDuration=(3+Math.random()*3)+'s';
+    container.appendChild(span);
+    setTimeout(()=>span.remove(),7000);
+  },200);
+}
+document.querySelectorAll('.heart-area').forEach(c=>createRain(c));
+
+/* AUTOPLAY SONG ON USER INTERACTION (Chrome friendly) */
+const song=document.getElementById('song');
+document.addEventListener('click',()=>{song.play();}, {once:true});
+</script>
+
+</body>
+</html>
